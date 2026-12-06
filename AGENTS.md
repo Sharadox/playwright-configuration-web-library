@@ -37,7 +37,7 @@ The workspace's `sharadox` program (`node ../sharadox-tool/source/command/entry/
 
 ## Rules
 
-Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md) (`tool/AGENTS.md` in the workspace) first: its rules are never broken. The ones that matter most here:
+Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md) (`../sharadox-tool/AGENTS.md` in the workspace) first: its rules are never broken. The ones that matter most here:
 
 - **Test first:** write the test, see it fail for the right reason, then write the code.
 - **Branch flow:** work on `<feature>.development` (from `origin/development`, after `sharadox fetch playwright-configuration-web-library`), then `sharadox ship`, `checks`, `merge` into `development`. Never push to `index` or `development`; work reaches `index` (production) only when the owner asks.
@@ -47,7 +47,7 @@ Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/
 - A shared configuration every Sharadox repository installs: a change reaches all of them, so keep it backwards compatible or carry the change to every user with `sharadox chain`.
 - 100% coverage is enforced; every export is documented (JSDoc with an example, README, `llms.txt`, `CHANGELOG.md`).
 - Each `<feature>.development` push publishes a prerelease under the feature's npm tag. Releases happen only when the owner asks.
-- **License:** Sharadox Open Source License (Licença Sharadox de Código Aberto), version 0.2.0. `LICENSE.md` is the only license file at the root; the texts are in `source/license/`. `package.json` says `"license": "SEE LICENSE IN LICENSE.md"`.
+- **License:** Sharadox Open Source License (Licença de Código Aberto Sharadox), version 0.3.0. `LICENSE.md` is the only license file at the root; the texts are in `source/license/`. `package.json` says `"license": "SEE LICENSE IN LICENSE.md"`.
 
 ## Specialist agent
 
