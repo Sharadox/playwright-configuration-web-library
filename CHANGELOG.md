@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/playwright-configuration-web-library`, newest first.
 
+## 0.1.4
+
+License hub layout (LICENSE.md, texts in source/license), AGENTS.md, flat workspace paths, verb-named scripts and changelog entries for every version; no change to the code.
+
 ## 0.1.3
 
 Workflows from git-hub-action-library v0.2.2: npm Trusted Publishing only
