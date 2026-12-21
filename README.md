@@ -29,13 +29,16 @@ export default definePlaywrightConfiguration({
 
 `definePlaywrightConfiguration(options?)` from `…/playwright-configuration` returns a `PlaywrightTestConfig`.
 
-| Option                  | Default                          | Meaning                                         |
-| ----------------------- | -------------------------------- | ----------------------------------------------- |
-| `port`                  | `PORT` or `3210`                 | Where the app under test listens                |
-| `testDirectory`         | `"src"`                          | Folder with the tests                           |
-| `serverCommand`         | `pnpm exec next start -p <port>` | How to serve the built app                      |
-| `localStorage`          | none                             | Entries every test starts with (`name → value`) |
-| `continuousIntegration` | `!!process.env.CI`               | Retries, `forbidOnly`, GitHub reporter          |
+| Option                  | Default                            | Meaning                                              |
+| ----------------------- | ---------------------------------- | ---------------------------------------------------- |
+| `port`                  | `PORT` or `3210`                   | Where the app under test listens                     |
+| `testDirectory`         | `"src"`                            | Folder with the tests                                |
+| `serverCommand`         | `pnpm exec next start -p <port>`   | How to serve the built app                           |
+| `localStorage`          | none                               | Entries every test starts with (`name → value`)      |
+| `continuousIntegration` | `!!process.env.CI`                 | Retries, `forbidOnly`, GitHub reporter               |
+| `skipVisualTests`       | `PLAYWRIGHT_SKIP_VISUAL_TEST=true` | Every project leaves out `visual-end-to-end-test.ts` |
+
+`skipVisualTests` sets each project's `grepInvert`, so it also reaches the projects others depend on (Playwright runs those in full, whatever `--grep-invert` or a file filter on the command line says): `PLAYWRIGHT_SKIP_VISUAL_TEST=true pnpm playwright test` runs every browser test but the screenshots, which `pnpm playwright test visual` then runs alone.
 
 A test that needs a fresh browser opens its own context: `browser.newContext({ storageState: { cookies: [], origins: [] } })`.
 
