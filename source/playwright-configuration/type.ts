@@ -14,4 +14,9 @@ export interface PlaywrightOptions {
   localStorage?: Record<string, string>;
   /** Whether running in continuous integration (retries, no `.only`, GitHub reporter); `CI` by default. */
   continuousIntegration?: boolean;
+  /**
+   * Leave the visual tests (`visual-end-to-end-test.ts` files) out of every project, including the projects others
+   * depend on, which the command line's filters never reach; `PLAYWRIGHT_SKIP_VISUAL_TEST=true` by default.
+   */
+  skipVisualTests?: boolean;
 }
