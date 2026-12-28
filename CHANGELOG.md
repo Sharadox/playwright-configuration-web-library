@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/playwright-configuration-web-library`, newest first.
 
+## 0.2.0
+
+skipVisualTests (PLAYWRIGHT_SKIP_VISUAL_TEST=true by default): every project leaves out visual-end-to-end-test.ts files through its own grepInvert, which, unlike the command line's filters, also reaches the projects others depend on.
+
 ## 0.1.4
 
 License hub layout (LICENSE.md, texts in source/license), AGENTS.md, flat workspace paths, verb-named scripts and changelog entries for every version; no change to the code.

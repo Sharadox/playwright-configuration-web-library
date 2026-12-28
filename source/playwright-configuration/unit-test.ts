@@ -51,4 +51,26 @@ describe("definePlaywrightConfiguration", () => {
     delete process.env.PORT;
     expect(definePlaywrightConfiguration().use!.baseURL).toBe("http://localhost:3210");
   });
+
+  test("leaves the visual tests out of every project when asked, dependencies included", () => {
+    vi.stubEnv("PLAYWRIGHT_SKIP_VISUAL_TEST", "");
+    expect(definePlaywrightConfiguration().projects!.map((project) => project.grepInvert)).toEqual([
+      undefined,
+      undefined,
+    ]);
+    vi.stubEnv("PLAYWRIGHT_SKIP_VISUAL_TEST", "true");
+    for (const configuration of [
+      definePlaywrightConfiguration(),
+      definePlaywrightConfiguration({ skipVisualTests: true }),
+    ]) {
+      for (const project of configuration.projects!) {
+        expect(project.grepInvert).toEqual(/visual-end-to-end-test\.ts/);
+        expect((project.grepInvert as RegExp).test("app/[locale]/visual-end-to-end-test.ts the bar looks right")).toBe(
+          true,
+        );
+        expect((project.grepInvert as RegExp).test("app/[locale]/end-to-end-test.ts visually")).toBe(false);
+      }
+    }
+    expect(definePlaywrightConfiguration({ skipVisualTests: false }).projects![0]!.grepInvert).toBeUndefined();
+  });
 });

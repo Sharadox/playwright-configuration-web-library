@@ -4,10 +4,14 @@ import type {
   StorageState,
 } from "@sharadox/playwright-configuration-web-library/playwright-configuration/type";
 
+/** The visual tests' files (screenshots), matched in each test's title path, which starts with its file. */
+const VISUAL_TEST_FILE = /visual-end-to-end-test\.ts/;
+
 /**
  * The Playwright configuration of a Next.js application: `?(*-)end-to-end-test.ts` files in `src/`, a 1440×900
- * desktop and a Pixel 7 phone, screenshots kept in `snapshot/<project>/` beside each test with animations off and
- * reduced motion, and the built app started with `next start`.
+ * desktop and a Pixel 7 phone (each leaving out the visual tests, `visual-end-to-end-test.ts`, with `skipVisualTests`),
+ * screenshots kept in `snapshot/<project>/` beside each test with animations off and reduced motion, and the built
+ * app started with `next start`.
  *
  * @example
  * // playwright.config.ts
@@ -20,6 +24,7 @@ export function definePlaywrightConfiguration({
   serverCommand,
   localStorage,
   continuousIntegration = !!process.env.CI,
+  skipVisualTests = process.env.PLAYWRIGHT_SKIP_VISUAL_TEST === "true",
 }: PlaywrightOptions = {}): PlaywrightTestConfig {
   const baseURL = `http://localhost:${port}`;
   const storageState: StorageState | undefined = localStorage && {
@@ -28,6 +33,9 @@ export function definePlaywrightConfiguration({
       { origin: baseURL, localStorage: Object.entries(localStorage).map(([name, value]) => ({ name, value })) },
     ],
   };
+  // A project-level filter, unlike the command line's --grep-invert or file filters, also applies to the projects
+  // others depend on (Playwright runs those in full, whatever the command line selects).
+  const visual = skipVisualTests ? { grepInvert: VISUAL_TEST_FILE } : {};
   return {
     testDir: testDirectory,
     timeout: 120_000,
@@ -40,8 +48,8 @@ export function definePlaywrightConfiguration({
     expect: { toHaveScreenshot: { animations: "disabled", maxDiffPixelRatio: 0.001 } },
     use: { baseURL, reducedMotion: "reduce", trace: "retain-on-failure", ...(storageState ? { storageState } : {}) },
     projects: [
-      { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-      { name: "phone", use: { ...devices["Pixel 7"] } },
+      { name: "desktop", ...visual, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+      { name: "phone", ...visual, use: { ...devices["Pixel 7"] } },
     ],
     webServer: {
       command: serverCommand ?? `pnpm exec next start -p ${port}`,

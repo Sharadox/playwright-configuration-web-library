@@ -2,7 +2,8 @@
 
 > Shared Playwright config for Next.js apps.
 
-- `definePlaywrightConfiguration({ port?, testDirectory?, serverCommand?, localStorage?, continuousIntegration? })` from `@sharadox/playwright-configuration-web-library/playwright-configuration`.
+- `definePlaywrightConfiguration({ port?, testDirectory?, serverCommand?, localStorage?, continuousIntegration?, skipVisualTests? })` from `@sharadox/playwright-configuration-web-library/playwright-configuration`.
 - Defaults: tests `src/**/?(*-)end-to-end-test.ts`; projects desktop (Desktop Chrome 1440x900) and phone (Pixel 7); snapshots `{testDir}/{testFileDir}/snapshot/{projectName}/{arg}{ext}`, animations disabled, maxDiffPixelRatio 0.001; reducedMotion reduce; webServer `pnpm exec next start -p <port>` (port from PORT or 3210); CI → retries 1, forbidOnly, github reporter.
+- skipVisualTests (default PLAYWRIGHT_SKIP_VISUAL_TEST=true) → every project gets grepInvert /visual-end-to-end-test\.ts/, which also reaches dependency projects (command-line filters do not).
 - localStorage option → storageState with those entries for every test.
 - License: Sharadox Open Source License 0.3.0
