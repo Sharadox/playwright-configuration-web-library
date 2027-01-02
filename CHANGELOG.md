@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/playwright-configuration-web-library`, newest first.
 
+## 0.2.1
+
+Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
+
 ## 0.2.0
 
 skipVisualTests (PLAYWRIGHT_SKIP_VISUAL_TEST=true by default): every project leaves out visual-end-to-end-test.ts files through its own grepInvert, which, unlike the command line's filters, also reaches the projects others depend on.

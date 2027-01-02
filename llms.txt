@@ -1,9 +1,40 @@
 # @sharadox/playwright-configuration-web-library
 
-> Shared Playwright config for Next.js apps.
+> Shared Playwright configuration for Sharadox Next.js applications: desktop and phone projects, snapshots beside each test, reduced motion and the built app started automatically.
 
-- `definePlaywrightConfiguration({ port?, testDirectory?, serverCommand?, localStorage?, continuousIntegration?, skipVisualTests? })` from `@sharadox/playwright-configuration-web-library/playwright-configuration`.
-- Defaults: tests `src/**/?(*-)end-to-end-test.ts`; projects desktop (Desktop Chrome 1440x900) and phone (Pixel 7); snapshots `{testDir}/{testFileDir}/snapshot/{projectName}/{arg}{ext}`, animations disabled, maxDiffPixelRatio 0.001; reducedMotion reduce; webServer `pnpm exec next start -p <port>` (port from PORT or 3210); CI → retries 1, forbidOnly, github reporter.
-- skipVisualTests (default PLAYWRIGHT_SKIP_VISUAL_TEST=true) → every project gets grepInvert /visual-end-to-end-test\.ts/, which also reaches dependency projects (command-line filters do not).
-- localStorage option → storageState with those entries for every test.
-- License: Sharadox Open Source License 0.3.0
+Full documentation: https://sharadox.com/en/documentation/playwright-configuration-web-library
+
+Shared [Playwright](https://playwright.dev) configuration for Sharadox Next.js applications.
+
+- **Test files:** `?(*-)end-to-end-test.ts` in `src/`, run on a 1440×900 desktop Chrome and a Pixel 7 phone.
+- **Screenshots:** kept in `snapshot/<project>/` beside each test, with animations disabled, reduced motion and a 0.1% pixel tolerance.
+- **App server:** the built app starts with `next start` on port 3210 (or `PORT`); a running server is reused locally.
+- **In continuous integration:** retries once, forbids `.only` and reports in GitHub's format.
+- **Starting storage (optional):** local storage every test starts with, for example a cookie-consent answer so banners stay out of the way.
+
+## Use
+
+```ts
+// playwright.config.ts
+import { definePlaywrightConfiguration } from "@sharadox/playwright-configuration-web-library/playwright-configuration";
+
+export default definePlaywrightConfiguration({
+  localStorage: { consent: JSON.stringify({ version: 1, granted: { required: true }, date: "2026-01-01T00:00:00Z" }) },
+});
+```
+
+## Install
+
+```sh
+pnpm add @sharadox/playwright-configuration-web-library
+```
+
+## API
+
+Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/playwright-configuration-web-library.
+
+### `@sharadox/playwright-configuration-web-library/playwright-configuration`
+
+- `definePlaywrightConfiguration(properties?: PlaywrightOptions): PlaywrightTestConfig`: The Playwright configuration of a Next.js application: `?(*-)end-to-end-test.ts` files in `src/`, a 1440×900 desktop and a Pixel 7 phone (each leaving out the visual tests, `visual-end-to-end-test.ts`, with `skipVisualTests`), screenshots kept in `snapshot/<project>/` beside each test with animations off and reduced motion, and the built app started with `next start`.
+- `type StorageState = Exclude<NonNullable<PlaywrightTestConfig["use"]>["storageState"], string | undefined>`: A browser starting state: cookies and storage (Playwright's `storageState` object).
+- `interface PlaywrightOptions`

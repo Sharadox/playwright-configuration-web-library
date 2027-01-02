@@ -1,0 +1,92 @@
+{
+  "name": "@sharadox/playwright-configuration-web-library",
+  "description": "Shared Playwright configuration for Sharadox Next.js applications: desktop and phone projects, snapshots beside each test, reduced motion and the built app started automatically.",
+  "homepage": "https://sharadox.com/en/documentation/playwright-configuration-web-library",
+  "install": "pnpm add @sharadox/playwright-configuration-web-library",
+  "guide": "Shared [Playwright](https://playwright.dev) configuration for Sharadox Next.js applications.\n\n- **Test files:** `?(*-)end-to-end-test.ts` in `src/`, run on a 1440×900 desktop Chrome and a Pixel 7 phone.\n- **Screenshots:** kept in `snapshot/<project>/` beside each test, with animations disabled, reduced motion and a 0.1% pixel tolerance.\n- **App server:** the built app starts with `next start` on port 3210 (or `PORT`); a running server is reused locally.\n- **In continuous integration:** retries once, forbids `.only` and reports in GitHub's format.\n- **Starting storage (optional):** local storage every test starts with, for example a cookie-consent answer so banners stay out of the way.\n\n## Use\n\n```ts\n// playwright.config.ts\nimport { definePlaywrightConfiguration } from \"@sharadox/playwright-configuration-web-library/playwright-configuration\";\n\nexport default definePlaywrightConfiguration({\n  localStorage: { consent: JSON.stringify({ version: 1, granted: { required: true }, date: \"2026-01-01T00:00:00Z\" }) },\n});\n```",
+  "modules": [
+    {
+      "name": "playwright-configuration",
+      "summary": "",
+      "exports": [
+        {
+          "name": "definePlaywrightConfiguration",
+          "kind": "function",
+          "import": "@sharadox/playwright-configuration-web-library/playwright-configuration",
+          "signatures": ["definePlaywrightConfiguration(properties?: PlaywrightOptions): PlaywrightTestConfig"],
+          "summary": "The Playwright configuration of a Next.js application: `?(*-)end-to-end-test.ts` files in `src/`, a 1440×900\ndesktop and a Pixel 7 phone (each leaving out the visual tests, `visual-end-to-end-test.ts`, with `skipVisualTests`),\nscreenshots kept in `snapshot/<project>/` beside each test with animations off and reduced motion, and the built\napp started with `next start`.",
+          "examples": [
+            "// playwright.config.ts\nimport { definePlaywrightConfiguration } from \"@sharadox/playwright-configuration-web-library/playwright-configuration\";\nexport default definePlaywrightConfiguration({ localStorage: { consent: JSON.stringify(answer) } });"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "StorageState",
+          "kind": "type",
+          "import": "@sharadox/playwright-configuration-web-library/playwright-configuration/type",
+          "signatures": [
+            "type StorageState = Exclude<NonNullable<PlaywrightTestConfig[\"use\"]>[\"storageState\"], string | undefined>"
+          ],
+          "summary": "A browser starting state: cookies and storage (Playwright's `storageState` object).",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "PlaywrightOptions",
+          "kind": "interface",
+          "import": "@sharadox/playwright-configuration-web-library/playwright-configuration/type",
+          "signatures": ["interface PlaywrightOptions"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "port",
+              "type": "number",
+              "optional": true,
+              "summary": "Port of the app under test; `PORT` from the environment wins. 3210 by default.",
+              "default": ""
+            },
+            {
+              "name": "testDirectory",
+              "type": "string",
+              "optional": true,
+              "summary": "Folder with the tests; `src` by default.",
+              "default": ""
+            },
+            {
+              "name": "serverCommand",
+              "type": "string",
+              "optional": true,
+              "summary": "Command that serves the built app on `port`; `pnpm exec next start -p <port>` by default.",
+              "default": ""
+            },
+            {
+              "name": "localStorage",
+              "type": "Record<string, string>",
+              "optional": true,
+              "summary": "Local storage entries every test starts with, for example a cookie-consent answer.",
+              "default": ""
+            },
+            {
+              "name": "continuousIntegration",
+              "type": "boolean",
+              "optional": true,
+              "summary": "Whether running in continuous integration (retries, no `.only`, GitHub reporter); `CI` by default.",
+              "default": ""
+            },
+            {
+              "name": "skipVisualTests",
+              "type": "boolean",
+              "optional": true,
+              "summary": "Leave the visual tests (`visual-end-to-end-test.ts` files) out of every project, including the projects others\ndepend on, which the command line's filters never reach; `PLAYWRIGHT_SKIP_VISUAL_TEST=true` by default.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    }
+  ]
+}
