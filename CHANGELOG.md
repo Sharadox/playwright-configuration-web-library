@@ -2,9 +2,9 @@
 
 What changed in each version of `@sharadox/playwright-configuration-web-library`, newest first.
 
-## 0.2.1
+## 0.3.0
 
-Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
+The built app listens on 127.0.0.1 alone (next start -H 127.0.0.1), so no other machine reaches its test routes, and is given the target and branch the build was made for (VERCEL_TARGET_ENV and VERCEL_GIT_COMMIT_REF from .vercel/build.json; never VERCEL, VERCEL_ENV or VERCEL_URL), so pages drawn on request name the address the prerendered ones carry. build-environment: buildEnvironment, the variables the build under test was made with, for a test's expected address. Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
 
 ## 0.2.0
 

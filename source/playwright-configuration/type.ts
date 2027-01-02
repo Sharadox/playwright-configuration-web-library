@@ -8,8 +8,10 @@ export interface PlaywrightOptions {
   port?: number;
   /** Folder with the tests; `src` by default. */
   testDirectory?: string;
-  /** Command that serves the built app on `port`; `pnpm exec next start -p <port>` by default. */
+  /** Command that serves the built app on `port`; `pnpm exec next start -H 127.0.0.1 -p <port>` by default. */
   serverCommand?: string;
+  /** The site's folder, holding the build's record (`.vercel/build.json`) when CI built it; the current folder by default. */
+  buildRoot?: string;
   /** Local storage entries every test starts with, for example a cookie-consent answer. */
   localStorage?: Record<string, string>;
   /** Whether running in continuous integration (retries, no `.only`, GitHub reporter); `CI` by default. */

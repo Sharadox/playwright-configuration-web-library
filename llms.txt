@@ -33,8 +33,12 @@ pnpm add @sharadox/playwright-configuration-web-library
 
 Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/playwright-configuration-web-library.
 
+### `@sharadox/playwright-configuration-web-library/build-environment`
+
+- `buildEnvironment(root?: string): Record<string, string>`: The variables the build under test was made with: continuous integration builds a site once for its tests and its deploy (git-hub-action-library's build action), keeping them in `.vercel/build.json` beside the build.
+
 ### `@sharadox/playwright-configuration-web-library/playwright-configuration`
 
-- `definePlaywrightConfiguration(properties?: PlaywrightOptions): PlaywrightTestConfig`: The Playwright configuration of a Next.js application: `?(*-)end-to-end-test.ts` files in `src/`, a 1440×900 desktop and a Pixel 7 phone (each leaving out the visual tests, `visual-end-to-end-test.ts`, with `skipVisualTests`), screenshots kept in `snapshot/<project>/` beside each test with animations off and reduced motion, and the built app started with `next start`.
+- `definePlaywrightConfiguration(properties?: PlaywrightOptions): PlaywrightTestConfig`: The Playwright configuration of a Next.js application: `?(*-)end-to-end-test.ts` files in `src/`, a 1440×900 desktop and a Pixel 7 phone (each leaving out the visual tests, `visual-end-to-end-test.ts`, with `skipVisualTests`), screenshots kept in `snapshot/<project>/` beside each test with animations off and reduced motion, and the built app started with `next start` on this machine's own address alone (127.0.0.1), given the target and branch the build was made for (`.vercel/build.json`, from continuous integration's one build per run).
 - `type StorageState = Exclude<NonNullable<PlaywrightTestConfig["use"]>["storageState"], string | undefined>`: A browser starting state: cookies and storage (Playwright's `storageState` object).
 - `interface PlaywrightOptions`

@@ -1,4 +1,5 @@
 import { devices, type PlaywrightTestConfig } from "@playwright/test";
+import { buildEnvironment } from "@sharadox/playwright-configuration-web-library/build-environment";
 import type {
   PlaywrightOptions,
   StorageState,
@@ -11,7 +12,8 @@ const VISUAL_TEST_FILE = /visual-end-to-end-test\.ts/;
  * The Playwright configuration of a Next.js application: `?(*-)end-to-end-test.ts` files in `src/`, a 1440×900
  * desktop and a Pixel 7 phone (each leaving out the visual tests, `visual-end-to-end-test.ts`, with `skipVisualTests`),
  * screenshots kept in `snapshot/<project>/` beside each test with animations off and reduced motion, and the built
- * app started with `next start`.
+ * app started with `next start` on this machine's own address alone (127.0.0.1), given the target and branch the build
+ * was made for (`.vercel/build.json`, from continuous integration's one build per run).
  *
  * @example
  * // playwright.config.ts
@@ -25,6 +27,7 @@ export function definePlaywrightConfiguration({
   localStorage,
   continuousIntegration = !!process.env.CI,
   skipVisualTests = process.env.PLAYWRIGHT_SKIP_VISUAL_TEST === "true",
+  buildRoot = process.cwd(),
 }: PlaywrightOptions = {}): PlaywrightTestConfig {
   const baseURL = `http://localhost:${port}`;
   const storageState: StorageState | undefined = localStorage && {
@@ -52,9 +55,22 @@ export function definePlaywrightConfiguration({
       { name: "phone", ...visual, use: { ...devices["Pixel 7"] } },
     ],
     webServer: {
-      command: serverCommand ?? `pnpm exec next start -p ${port}`,
+      command: serverCommand ?? `pnpm exec next start -H 127.0.0.1 -p ${port}`,
       port,
       reuseExistingServer: !continuousIntegration,
+      ...serverEnvironment(buildRoot),
     },
   };
+}
+
+/**
+ * What the test server is given of the build's variables: its target (as `VERCEL_TARGET_ENV`) and branch
+ * (`VERCEL_GIT_COMMIT_REF`), so pages drawn on request name the address the prerendered ones carry; never `VERCEL`,
+ * `VERCEL_ENV` or `VERCEL_URL`, which keep test routes closed. Nothing for a build made on a laptop.
+ */
+function serverEnvironment(root: string): { env?: Record<string, string> } {
+  const built = buildEnvironment(root);
+  const target = built.VERCEL_TARGET_ENV || built.VERCEL_ENV;
+  if (!target) return {};
+  return { env: { VERCEL_TARGET_ENV: target, VERCEL_GIT_COMMIT_REF: built.VERCEL_GIT_COMMIT_REF ?? "" } };
 }

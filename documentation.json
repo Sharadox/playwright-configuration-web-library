@@ -6,6 +6,24 @@
   "guide": "Shared [Playwright](https://playwright.dev) configuration for Sharadox Next.js applications.\n\n- **Test files:** `?(*-)end-to-end-test.ts` in `src/`, run on a 1440×900 desktop Chrome and a Pixel 7 phone.\n- **Screenshots:** kept in `snapshot/<project>/` beside each test, with animations disabled, reduced motion and a 0.1% pixel tolerance.\n- **App server:** the built app starts with `next start` on port 3210 (or `PORT`); a running server is reused locally.\n- **In continuous integration:** retries once, forbids `.only` and reports in GitHub's format.\n- **Starting storage (optional):** local storage every test starts with, for example a cookie-consent answer so banners stay out of the way.\n\n## Use\n\n```ts\n// playwright.config.ts\nimport { definePlaywrightConfiguration } from \"@sharadox/playwright-configuration-web-library/playwright-configuration\";\n\nexport default definePlaywrightConfiguration({\n  localStorage: { consent: JSON.stringify({ version: 1, granted: { required: true }, date: \"2026-01-01T00:00:00Z\" }) },\n});\n```",
   "modules": [
     {
+      "name": "build-environment",
+      "summary": "",
+      "exports": [
+        {
+          "name": "buildEnvironment",
+          "kind": "function",
+          "import": "@sharadox/playwright-configuration-web-library/build-environment",
+          "signatures": ["buildEnvironment(root?: string): Record<string, string>"],
+          "summary": "The variables the build under test was made with: continuous integration builds a site once for its tests and its\ndeploy (git-hub-action-library's build action), keeping them in `.vercel/build.json` beside the build. A preview is\nbuilt with its branch (`VERCEL_ENV`, `VERCEL_GIT_COMMIT_REF`, …), so its pages carry the branch's own address; a\nbuild made on a laptop, or for the tests only, has none (an empty object). `definePlaywrightConfiguration` gives the\ntest server its target and branch from it; a test names the address the build's pages carry with it.",
+          "examples": [
+            "// The address a page's canonical link names, in any build:\ndescribeSearchEngine({ origin: branchAddress(\"https://sharadox.com\", buildEnvironment()), pages, structuredDataTypes });"
+          ],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
       "name": "playwright-configuration",
       "summary": "",
       "exports": [
@@ -14,7 +32,7 @@
           "kind": "function",
           "import": "@sharadox/playwright-configuration-web-library/playwright-configuration",
           "signatures": ["definePlaywrightConfiguration(properties?: PlaywrightOptions): PlaywrightTestConfig"],
-          "summary": "The Playwright configuration of a Next.js application: `?(*-)end-to-end-test.ts` files in `src/`, a 1440×900\ndesktop and a Pixel 7 phone (each leaving out the visual tests, `visual-end-to-end-test.ts`, with `skipVisualTests`),\nscreenshots kept in `snapshot/<project>/` beside each test with animations off and reduced motion, and the built\napp started with `next start`.",
+          "summary": "The Playwright configuration of a Next.js application: `?(*-)end-to-end-test.ts` files in `src/`, a 1440×900\ndesktop and a Pixel 7 phone (each leaving out the visual tests, `visual-end-to-end-test.ts`, with `skipVisualTests`),\nscreenshots kept in `snapshot/<project>/` beside each test with animations off and reduced motion, and the built\napp started with `next start` on this machine's own address alone (127.0.0.1), given the target and branch the build\nwas made for (`.vercel/build.json`, from continuous integration's one build per run).",
           "examples": [
             "// playwright.config.ts\nimport { definePlaywrightConfiguration } from \"@sharadox/playwright-configuration-web-library/playwright-configuration\";\nexport default definePlaywrightConfiguration({ localStorage: { consent: JSON.stringify(answer) } });"
           ],
@@ -59,7 +77,14 @@
               "name": "serverCommand",
               "type": "string",
               "optional": true,
-              "summary": "Command that serves the built app on `port`; `pnpm exec next start -p <port>` by default.",
+              "summary": "Command that serves the built app on `port`; `pnpm exec next start -H 127.0.0.1 -p <port>` by default.",
+              "default": ""
+            },
+            {
+              "name": "buildRoot",
+              "type": "string",
+              "optional": true,
+              "summary": "The site's folder, holding the build's record (`.vercel/build.json`) when CI built it; the current folder by default.",
               "default": ""
             },
             {
